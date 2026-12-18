@@ -1,5 +1,4 @@
 import ogImage from "@/assets/og-image.png";
-import { text } from "node:stream/consumers";
 
 export const siteConfig = {
   name: "SMIL",
@@ -8,7 +7,7 @@ export const siteConfig = {
   url: "https://smil.se",
   lang: "sv",
   locale: "sv_SE",
-  author: "SMIL", //Vad för namn ska stå som avsändare på sidan? (ex. Smil, Smil AB, Smil Företagsutveckling AB)
+  author: "SMIL",
   facebook: "https://www.facebook.com/smilforetagsutveckling/",
   ogImage: ogImage,
   socialLinks: {

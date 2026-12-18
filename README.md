@@ -1,204 +1,99 @@
-# 🚀 Astro Starter Pro
+# SMIL — Företagsutveckling i Linköping
 
-**Astro Starter Pro** is a professional, open-source template for building fast websites using **[Astro 5](https://astro.build/) + [Tailwind CSS 4](https://tailwindcss.com/)**. Designed with industry best practices, optimized SEO, and a modern development experience.
+Official website for **SMIL** — the network for entrepreneurs and business leaders in Linköping.
 
-<br>
+**Live site:** [https://smil.se](https://smil.se)
 
-[![GitHub stars](https://badgen.net/github/stars/devgelo-labs/astro-starter-pro?icon=github&label=Star)](https://github.com/devgelo-labs/astro-starter-pro)
-[![Clones](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fangelop47%2Fastro-starter-template%2Fmain%2F.github%2Fdata%2Fclones.json&query=%24.count&label=Clones&color=brightgreen&style=flat-square&logo=github)](https://github.com/devgelo-labs/astro-starter-pro)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Astro](https://img.shields.io/badge/Astro-5.0-orange?style=flat-square&logo=astro)](https://astro.build/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4.0-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Maintainer](https://img.shields.io/badge/maintainer-devgelo-purple?style=flat-square)](https://github.com/devgelo-labs)
+SMIL provides access to leadership programs, networking events, and seminars in areas that support and develop your business. Members also gain opportunities to build new business relationships — both locally and globally — through networking meetups, activities, and workshops, working together to create one of Europe's leading entrepreneurial and innovation environments.
 
-<br>
-
-<details open>
-<summary>Table of Contents</summary>
-
-- [Demo](#demo)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Content Management](#content-management)
-- [Commands](#commands)
-- [Support the Project](#support-the-project)
-- [License](#license)
-
-</details>
-
-<br>
-
-## Demo
-
-📌 [https://astrostarterpro.com/](https://astrostarterpro.com/)
-
-## Features
-
-- ✅ **Dark & Light Mode**: Clean implementation.
-- ✅ **Optimized SEO**: Automatic meta tags, Structured Data (JSON-LD), RSS Feed, Open Graph, Twitter Cards, and native Sitemap.
-- ✅ **Native Scroll Animations**: High-performance, JS-light scroll reveal animations using `Intersection Observer`.
-- ✅ **Clean Architecture**: Organized and scalable code.
-- ✅ **Reusable Components**: Navbar, Footer, and modern Layouts with Tailwind v4.
-
-<br>
-
-<img alt="Image" src="./.github/astro-starter-pro.webp" />
-
-<br>
-
-<img alt="PageSpeed Insights Score 100/100" src="https://github.com/user-attachments/assets/541d4bfc-bcb9-4287-bd91-08564108d706" />
-
-<br>
+---
 
 ## Tech Stack
 
-This template is built with modern, high-performance technologies:
+- **Framework:** [Astro](https://astro.build/) (static site generation)
+- **CMS:** [Sanity](https://www.sanity.io/) (`@sanity/astro`, `@portabletext/to-html`, `astro-portabletext`)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons:** [astro-icon](https://github.com/natemoo-re/astro-icon) (`lucide` & `tabler`)
+- **Hosting & Deployment:** [Cloudflare Workers](https://workers.cloudflare.com/) (static assets via `wrangler.jsonc`)
+- **Language:** TypeScript
 
-- **[Astro 5](https://astro.build/)**: The web framework for building content-driven websites.
-- **[Tailwind CSS 4](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
-- **[TypeScript](https://www.typescriptlang.org/)**: Strongly typed programming language that builds on JavaScript.
-- **[MDX](https://mdxjs.com/)**: Markdown for the component era, allowing you to use JSX in your markdown content.
+---
 
-<br>
+## Architecture & Publishing Flow
+
+The website is built as a **fully static Astro site** (`dist/`) and hosted on **Cloudflare**.
+
+Content (pages, events, board members, member directory, and site settings) is managed in **Sanity CMS**. Whenever content is updated and **Published** in Sanity, a webhook triggers a new Cloudflare build so the live site updates automatically without manual deploys. Code changes pushed to `main` (`git push`) also trigger an automatic build and deploy on Cloudflare.
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- **Node.js** (v20+ recommended; Cloudflare builds on Node 24)
+- **npm**
+
+### Setup & Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Start the local development server
+npm run dev
+
+# Build the static site to ./dist
+npm run build
+
+# Preview the production build locally
+npm run preview
+
+# Run Astro type & template checks
+npm run check
+```
+
+### Environment Variables
+
+The Sanity `projectId` and `dataset` (`production`) are configured in `astro.config.mjs` for public read-only queries, so no `.env` file is required to run or build the site locally. If you configure private datasets or additional integrations in the future, store secrets in a local `.env` file (never commit real keys):
+
+```env
+# Optional example if private tokens are added later
+# SANITY_API_TOKEN=your_sanity_token_here
+```
+
+---
 
 ## Project Structure
 
-A quick overview of the folder structure to help you understand where everything is located:
-
 ```text
-/
-├── public/                # Static assets (fonts, favicon, images outside of processing)
+├── public/                 # Static assets served at root (favicon.png)
 ├── src/
-│   ├── assets/            # Images and assets to be processed by Astro
-│   ├── components/        # Reusable UI components (Navbar, Footer, SEO, etc.)
-│   ├── config/            # Centralized site configuration (site.ts)
-│   ├── content/           # Blog posts and content collections (Markdown/MDX)
-│   ├── layouts/           # Base page layouts
-│   ├── pages/             # File-based routing (pages and endpoints)
-│   ├── styles/            # Global CSS and Tailwind directives
-│   ├── types/             # TypeScript type definitions
-│   └── content.config.ts  # Astro Content Collections configuration
-├── astro.config.mjs       # Astro configuration file
-└── tailwind.config.mjs    # Tailwind CSS configuration
+│   ├── assets/             # Optimized images (logo, OG image, etc.)
+│   ├── components/
+│   │   ├── bearnie/        # Avatar UI primitives
+│   │   ├── evenemang/      # Event card component
+│   │   ├── layout/         # Navbar & Footer
+│   │   ├── seo/            # SEO meta tags & JSON-LD Schema
+│   │   ├── ui/             # Reusable UI components (Button, Card, Pagination, etc.)
+│   │   └── widgets/        # Page sections (Hero, Features, MembersList, People, etc.)
+│   ├── config/             # Site configuration & navigation (site.ts)
+│   ├── layouts/            # Base page layout (BaseLayout.astro)
+│   ├── pages/              # File-based Astro routes
+│   ├── styles/             # Global Tailwind CSS styles
+│   ├── types/              # TypeScript declarations
+│   └── utils/              # Helper utilities (classnames, focus-trap, Sanity image URL)
+├── astro.config.mjs        # Astro, Sanity, Sitemap & Tailwind configuration
+├── wrangler.jsonc          # Cloudflare Workers static assets configuration
+└── package.json
 ```
-
-<br>
-
-## Quick Start
-
-To start with this project locally, clone the repository and install dependencies:
-
-```bash
-# Clone the repository
-git clone https://github.com/devgelo-labs/astro-starter-pro.git
-
-# If you like it, don't forget to leave a star! ⭐
-cd astro-starter-pro
-npm install
-npm run dev
-```
-
-<br>
-
-## Configuration
-
-All global site information is managed in `src/config/site.ts`. Update this file with your data:
-
-```typescript
-// src/config/site.ts
-import ogImage from "../assets/og-image.png";
-
-export const siteConfig = {
-  name: "Astro Starter Pro",
-  description:
-    "Starter template optimized for SEO and performance. A solid foundation to start your projects with best practices.",
-  url: "https://astrostarterpro.com",
-  lang: "en",
-  locale: "en_US",
-  author: "Devgelo",
-  twitter: "@Devgelo",
-  ogImage: ogImage,
-  socialLinks: {
-    twitter: "https://twitter.com",
-    github: "https://github.com/devgelo-labs/astro-starter-pro",
-    discord: "https://discord.com",
-  },
-  navLinks: [
-    { text: "Home", href: "/" },
-    { text: "About", href: "/about" },
-    { text: "Services", href: "/services" },
-    { text: "Blog", href: "/blog" },
-    { text: "Contact", href: "/contact" },
-    { text: "Widgets", href: "/widgets" },
-  ],
-};
-```
-
-## Content Management
-
-This template uses **Astro Content Collections** to manage blog posts.
-
-To add a new blog post, simply create a new `.md` or `.mdx` file inside the `src/content/blog/` directory.
-
-### Frontmatter Schema
-
-Each blog post must include the following frontmatter at the top of the file:
-
-```yaml
----
-title: "Your Post Title"
-description: "A brief summary of your post for SEO."
-pubDate: 2024-03-20
-author: "Author Name"
-image: "/images/your-cover-image.webp" # Optional
-tags: ["Astro", "Tailwind"] # Optional
-category: "Web Development" # Optional
----
-Your markdown or MDX content goes here...
-```
-
-<br>
-
-## Commands
-
-| Command             | Action                                             |
-| :------------------ | :------------------------------------------------- |
-| `npm run dev`       | Starts the development server at `localhost:4321`. |
-| `npm run build`     | Generates the static site in the `dist/` folder.   |
-| `npm run preview`   | Previews the production build locally.             |
-| `npm run lint`      | Runs ESLint to ensure code quality.                |
-| `npm run format`    | Formats code with Prettier.                        |
-| `npm run fix`       | Runs format and lint auto-fix.                     |
-| `npm run check`     | Runs astro check for diagnostics.                  |
-| `npm run typecheck` | Verifies TypeScript types.                         |
-
-<br>
-
-## Support the Project
-
-If you find this starter useful, please consider giving it a ⭐ on GitHub! It helps more people discover the project.
-
-<br>
-
-## License
-
-This project is under the **MIT** license. See the [LICENSE](./LICENSE) file for more details.
-
-## 🤝 Contributing
-
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. **Fork** the Project
-2. Create your **Feature Branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a **Pull Request**
-
-For more details, please check our [Contributing Guide](./CONTRIBUTING.md).
 
 ---
 
-Designed by [Devgelo Labs](https://github.com/devgelo-labs)
+## Created By
+
+Designed and developed by **Anton Berglund** — [GitHub (@AntonWK)](https://github.com/AntonWK)
+
+---
+
+_Note: Originally based on the [Astro Starter Pro](https://github.com/devgelo-labs/astro-starter-pro) template by Angelo Pescetto | Devgelo, licensed under the [MIT License](./LICENSE)._

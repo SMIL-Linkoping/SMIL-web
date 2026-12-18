@@ -1,5 +1,5 @@
 {
-  "name": "astro-starter-pro",
+  "name": "smil-web",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -11,7 +11,6 @@
     "lint:check": "eslint .",
     "format": "prettier --write .",
     "fix": "npm run format && npm run lint",
-    "test": "vitest",
     "check": "astro check",
     "typecheck": "tsc --noEmit",
     "build-preview": "npm run build && npm run preview",
@@ -20,25 +19,18 @@
   "dependencies": {
     "@astrojs/check": "^0.9.2",
     "@astrojs/mdx": "^7.0.0",
-    "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
     "@iconify-json/lucide": "^1.2.111",
     "@iconify-json/tabler": "^1.2.35",
     "@portabletext/to-html": "^6.0.0",
     "@sanity/astro": "^3.5.0",
-    "@sanity/client": "^7.24.0",
     "@sanity/image-url": "^2.1.1",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^7.0.4",
     "astro-icon": "^1.1.5",
     "astro-portabletext": "^0.13.0",
     "clsx": "^2.1.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-is": "^19.2.8",
     "remark-reading-time": "^2.1.0",
     "sanity": "^5.14.1",
-    "styled-components": "^6.4.4",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
@@ -57,8 +49,7 @@
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
-    "typescript-eslint": "^8.61.0",
-    "vitest": "^4.1.8"
+    "typescript-eslint": "^8.61.0"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,astro}": [

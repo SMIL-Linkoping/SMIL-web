@@ -9,7 +9,7 @@ import remarkReadingTime from "remark-reading-time";
 import sanity from "@sanity/astro";
 
 export default defineConfig({
-  site: "https://astrostarterpro.com/",
+  site: "https://smil.se",
   integrations: [sitemap(), icon(), mdx(), 
     sanity({
       projectId: "k7qg1olp",
@@ -29,8 +29,8 @@ export default defineConfig({
     ],
   },
   i18n: {
-    defaultLocale: "en",
-    locales: ["en", "es"],
+    defaultLocale: "sv",
+    locales: ["sv"],
     routing: {
       prefixDefaultLocale: false,
     },

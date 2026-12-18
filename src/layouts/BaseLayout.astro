@@ -19,7 +19,6 @@ import Navbar from "@/components/layout/Navbar.astro";
 import Footer from "@/components/layout/Footer.astro";
 import { ClientRouter } from "astro:transitions";
 import "@/styles/global.css";
-import Analytics from "@vercel/analytics/astro";
 
 import { siteConfig } from "@/config/site";
 
@@ -45,43 +44,13 @@ const finalIgnoreTitleTemplate = metadata?.ignoreTitleTemplate || false;
     <ClientRouter />
     <Schema type="WebSite" data={{}} />
     <slot name="head" />
-    <script is:inline>
-      // const getTheme = () => {
-      //   if (
-      //     typeof localStorage !== "undefined" &&
-      //     localStorage.getItem("theme")
-      //   ) {
-      //     return localStorage.getItem("theme");
-      //   }
-      //   if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      //     return "dark";
-      //   }
-      //   return "light";
-      // };
-
-      // const setTheme = () => {
-      //   const theme = getTheme();
-      //   if (theme === "light") {
-      //     document.documentElement.setAttribute("data-theme", "light");
-      //   } else {
-      //     document.documentElement.setAttribute("data-theme", "dark");
-      //   }
-      //   window.localStorage.setItem("theme", theme);
-      // };
-
-      // Run immediately on first hard load
-      setTheme();
-
-      // Run before the new page renders during View Transitions
-      document.addEventListener("astro:after-swap", setTheme);
-    </script>
   </head>
   <body class="bg-background text-foreground antialiased">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 rounded-md bg-primary px-4 py-2 text-white shadow-lg ring-2 ring-white"
     >
-      Skip to content
+      Hoppa till innehåll
     </a>
 
     <div class="relative flex min-h-screen flex-col overflow-x-hidden">
@@ -103,7 +72,6 @@ const finalIgnoreTitleTemplate = metadata?.ignoreTitleTemplate || false;
       </main>
       <Footer />
     </div>
-    <Analytics />
     <script>
       // Keep a global reference to prevent duplicate observers during View Transitions
       let scrollObserver: IntersectionObserver | null = null;
